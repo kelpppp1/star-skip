@@ -231,7 +231,9 @@
     if (botRunning) {
       const targetGate = upcomingGate || gates[gates.length - 1];
       const target = (targetGate.top + targetGate.bottom) / 2;
-      waveHeld = player.y > target;
+      // Hysteresis prevents frame-by-frame input flicker around the target.
+      if (player.y > target + 20) waveHeld = true;
+      else if (player.y < target - 20) waveHeld = false;
     }
     world += waveSpeed * dt;
     player.y += (waveHeld ? -waveSpeed : waveSpeed) * dt;
