@@ -1,6 +1,6 @@
 # Star Skip
 
-A self-contained neon runner game. No build step, backend, account, or paid API is required.
+A self-contained neon platform runner. Jump onto standable blocks and floating platforms, dodge spike clusters and spinning saws, and collect stars or a one-hit shield. No build step, backend, account, or paid API is required.
 
 ## Play locally
 
@@ -17,6 +17,8 @@ Then visit `http://localhost:8080`.
 - **Space**, **Up Arrow**, or **W**: jump (double jump available)
 - **P** or **Escape**: pause
 - **Touch**: tap the game area to jump
+
+Blocks are standable, and small blocks can be stepped onto. Falling onto a floating platform lets you jump again. A cyan shield pickup protects you from one hit.
 
 Your best distance is saved in the browser on that device.
 
