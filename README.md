@@ -1,10 +1,10 @@
 # Star Skip
 
-A self-contained neon platform runner. Jump onto standable blocks and floating platforms, dodge spike clusters and spinning saws, and collect stars or a one-hit shield. No build step, backend, account, or paid API is required.
+A self-contained neon arcade game with a hand-built, very hard Geometry Dash-inspired wave course and a single-jump runner mode. No powerups, double jump, backend, account, or paid API is required.
 
 ## Play locally
 
-Open `index.html` in a browser, or from this folder run:
+Open `index.html` in a browser, or run this from the project folder:
 
 ```sh
 python3 -m http.server 8080
@@ -12,18 +12,18 @@ python3 -m http.server 8080
 
 Then visit `http://localhost:8080`.
 
-## Controls
+## Wave Trial
 
-- **Space**, **Up Arrow**, or **W**: jump (double jump available)
-- **P** or **Escape**: pause
-- **Touch**: tap the game area to jump
+Hold **Space**, **Up Arrow**, **W**, or touch and hold the game area to rise diagonally. Release to fall. Thread all 17 alternating gates without touching a wall. One collision ends the attempt. Press **P** or **Escape** to pause.
 
-Blocks are standable, and small blocks can be stepped onto. Falling onto a floating platform lets you jump again. A cyan shield pickup protects you from one hit.
+Choose **Bot: test level playability** from the menu to run a deterministic bot through the actual level movement and collision rules. It reports **PLAYABLE** if it clears the finish and **NOT PLAYABLE** with its failure percentage otherwise.
 
-Your best distance is saved in the browser on that device.
+## Runner mode
+
+Use the mode button in the menu to switch to the runner. **Space**, **Up Arrow**, **W**, or a tap makes one jump; you can jump again only after landing on the floor or a block. There are no powerups or double jumps.
+
+Best progress is saved in your browser on that device.
 
 ## Publish
 
-Create a new, empty GitHub repository, then from this folder run `./upload.sh` and paste its HTTPS URL. At Git's password prompt, use a GitHub personal access token with access to that repository; never put the token in a file or chat.
-
-After the push completes, import the repository into Vercel or enable GitHub Pages. Since this is a static game, the default deployment settings are enough.
+Push the repository to GitHub and connect it to Vercel or GitHub Pages. This is a static site and needs no server-side build step.
